@@ -1,0 +1,35 @@
+¡QUE CHSM EL SEMESTRE! · SITIO WEB V1
+====================================
+
+CARACTERÍSTICAS
+- Experiencia inicial: rompe un examen con un deslizamiento lateral.
+- Se revela la invitación, con fecha, sede, preventa y efectos breves.
+- Compartir por WhatsApp sin necesidad de registrar cuentas.
+- Sitio optimizado para teléfonos; funciona como sitio estático en GitHub Pages.
+- Sin pagos ni formularios que requieran un servidor.
+
+SUBIR A GITHUB PAGES
+1. Extrae este ZIP.
+2. Sube TODOS los archivos de su interior a la RAÍZ de tu repositorio.
+3. Ve a Settings > Pages, selecciona Deploy from a branch, main / (root).
+4. Espera a que GitHub publique y prueba el enlace en un celular.
+5. Crea un QR que apunte a esa URL pública.
+
+AL RECIBIR EL WHATSAPP
+Abre index.html, busca: const WHATSAPP_NUMBER = '';
+Y escribe el número con la clave del país, solo dígitos.
+Ejemplo de FORMATO (no es un número real): 52XXXXXXXXXX
+
+AL RECIBIR EL VIDEO
+Copia el video en MP4 a la raíz, con el nombre video-estilo.mp4.
+En index.html busca: const VIDEO_FILE = '';
+Y reemplaza por: const VIDEO_FILE = 'video-estilo.mp4';
+La sección se mostrará automáticamente. Recomendación: H.264, video vertical, comprimido.
+
+NOTAS
+- El botón de boletos, sin WhatsApp configurado, informa que el contacto está pendiente.
+- El mapa abre una BÚSQUEDA en Google Maps, no un pin verificado.
+- Las redes sociales pueden requerir og:image como URL absoluta para vista previa;
+  configurarla cuando se conozca el dominio público definitivo.
+- Las fuentes usan Google Fonts y tienen alternativas de sistema si no hay conexión.
+- El diseño utiliza los logotipos proporcionados por el usuario.
