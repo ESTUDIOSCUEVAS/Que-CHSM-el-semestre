@@ -119,6 +119,19 @@
     .btn-icon{font-size:20px;font-weight:900;line-height:1}
     .footer{text-align:center;padding:0 24px 35px;font-size:11px;color:#9f898b}
     .footer strong{display:block;color:#fff;font-size:12px;letter-spacing:.12em;margin-bottom:6px;text-transform:uppercase}
+    .countdown{position:relative;margin:14px 24px 25px;padding:21px 17px 20px;background:linear-gradient(142deg,#2b0b10,#11090d 72%);border:1px solid #8d2533;border-radius:17px;text-align:center;box-shadow:0 10px 35px #03010280;overflow:hidden}
+    .countdown:before{content:"";position:absolute;left:13%;right:13%;top:0;height:2px;background:linear-gradient(90deg,transparent,#ff4251,transparent)}
+    .countdown .count-label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.16em;color:#dfc7c4;margin-bottom:13px}
+    .count-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+    .count-cell{min-width:0;padding:10px 2px 9px;border:1px solid #713039;border-radius:9px;background:#080609}
+    .count-cell strong{display:block;font:900 clamp(32px,9vw,47px)/1 var(--display);font-variant-numeric:tabular-nums;color:#fff4ee}
+    .count-cell span{display:block;color:#d3acab;font-size:9px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;margin-top:7px}
+    .count-caption{color:#aa8e8d;font-size:11px;margin:13px 0 0}
+    .photo{height:auto;aspect-ratio:901 / 435;margin-top:26px;border-top:1px solid #5c2530;border-bottom:1px solid #502027}
+    .photo img{object-fit:cover;object-position:center 38%}
+    .photo:before{height:14%;background:linear-gradient(#100a0c,transparent)}
+    .photo:after{height:27%;background:linear-gradient(transparent,#100a0c)}
+    .venue a.map-button{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:9px 11px;margin-top:5px;color:white;background:#a70f21;border-radius:6px;text-decoration:none}
     .video-block{margin:5px 24px 23px;text-align:center}
     .video-block h2{font:800 31px/1 var(--display);text-transform:uppercase;margin:0 0 12px}
     .video-block video{display:block;width:100%;max-height:440px;object-fit:cover;border-radius:12px;background:#080606}
@@ -192,12 +205,22 @@
           <div class="date-stamp"><strong>05<em>.</em>12</strong><span class="short">Sábado · 2026</span></div>
           <div class="time-chip">9:00 PM</div>
         </div>
-        <div class="photo" aria-hidden="true"><img src="ambiente.jpg" alt="" loading="lazy"></div>
+        <div class="photo"><img src="grupo-estilo.jpg" alt="Integrantes de Estilo Reservado con sus instrumentos" loading="lazy"></div>
+      </section>
+      <section class="countdown" aria-labelledby="countTitle">
+        <span class="count-label" id="countTitle">Falta para el desmadre</span>
+        <div class="count-grid" role="timer" aria-label="Cuenta regresiva al evento">
+          <div class="count-cell"><strong id="cdDays">--</strong><span>Días</span></div>
+          <div class="count-cell"><strong id="cdHours">--</strong><span>Horas</span></div>
+          <div class="count-cell"><strong id="cdMinutes">--</strong><span>Minutos</span></div>
+          <div class="count-cell"><strong id="cdSeconds">--</strong><span>Segundos</span></div>
+        </div>
+        <p class="count-caption" id="countStatus">Sábado 5 de diciembre · 9:00 PM · Ciudad Constitución</p>
       </section>
       <section class="details" aria-label="Lugar del evento">
         <div class="venue">
           <img src="logo-1111.png" alt="Logotipo de 11:11 Drink's Bar" loading="lazy">
-          <div><strong>11:11 Drink’s Bar</strong><p>Sucursal del Centro<br>Boulevard Agustín Olachea</p><a href="https://www.google.com/maps/search/?api=1&amp;query=11%3A11%20Drinks%20Bar%20Boulevard%20Agustin%20Olachea%20Ciudad%20Constitucion" target="_blank" rel="noopener noreferrer">Buscar ubicación en Maps ↗</a></div>
+          <div><strong>11:11 Drink’s Bar</strong><p>Sucursal del Centro<br>Boulevard Agustín Olachea</p><a class="map-button" href="https://maps.app.goo.gl/peRvCer9qvPbL8Pc7?g_st=ac" target="_blank" rel="noopener noreferrer">📍 ¿Dónde está 11:11? ↗</a></div>
         </div>
         <p class="organizer">Estilo Reservado en vivo <span aria-hidden="true">✦</span> Invitados especiales<br>Una noche para cerrar el semestre como se merece.</p>
       </section>
@@ -222,18 +245,32 @@
     <div class="modal-box">
       <button class="modal-close" id="closeModal" aria-label="Cerrar" type="button">×</button>
       <h2 id="modalTitle">¡YA CASI!</h2>
-      <p>La preventa está anunciada en <b>$100</b> por persona. Estamos preparando el contacto de WhatsApp para recibir tus solicitudes. Mientras tanto, comparte la invitación con tus amigos.</p>
+      <p>Preventa de <b>$100</b> por persona. Comunícate por WhatsApp al <b>613 137 9244</b> para solicitar tus boletos.</p>
       <a class="secondary" id="modalShare" href="#" target="_blank" rel="noopener noreferrer">INVITAR A MIS AMIGOS ↗</a>
     </div>
   </div>
   <script>
-    /* PERSONALIZACIÓN: escribe aquí el número cuando lo tengas, solo dígitos,
-       con clave del país. Ejemplo para México: 52 + diez dígitos.
-       No se inventa un número: mientras esté vacío, se muestra un aviso. */
-    const WHATSAPP_NUMBER = '';
+    // Contacto confirmado para preventa de boletos (México +52).
+    const WHATSAPP_NUMBER = '526131379244';
     /* VIDEO: cuando lo tengas, coloca video-estilo.mp4 en la misma carpeta
        que index.html y cambia esta constante a 'video-estilo.mp4'. */
     const VIDEO_FILE = '';
+    // Evento a las 21:00 hora local de Ciudad Constitución, BCS (UTC-07:00 en diciembre).
+    const EVENT_TIMESTAMP = new Date('2026-12-05T21:00:00-07:00').getTime();
+    function updateCountdown(){
+      const remaining=Math.max(0,EVENT_TIMESTAMP-Date.now());
+      const seconds=Math.floor(remaining/1000);
+      const units=[Math.floor(seconds/86400),Math.floor(seconds%86400/3600),Math.floor(seconds%3600/60),seconds%60];
+      ['cdDays','cdHours','cdMinutes','cdSeconds'].forEach((id,i)=>{
+        document.getElementById(id).textContent=String(units[i]).padStart(2,'0');
+      });
+      if(remaining===0){
+        document.getElementById('countTitle').textContent='¡Llegó el gran día!';
+        document.getElementById('countStatus').textContent='05.12.2026 · 11:11 Drink’s Bar';
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown,1000);
     const EVENT_TITLE = '¡Que CHSM el semestre!';
     const EVENT_DATE = 'Sábado 5 de diciembre de 2026 a las 9:00 PM';
     const VENUE = '11:11 Drink’s Bar, Sucursal del Centro · Boulevard Agustín Olachea';
